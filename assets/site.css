@@ -313,3 +313,10 @@ body.cafe { overflow-x: hidden; }
 .service .main-content h3 { font-size: 1.1rem !important; margin: 0 0 .4rem !important; color: var(--brand-dark) !important; }
 .service .main-content p { font-size: .95rem !important; line-height: 1.6 !important; color: var(--muted) !important; margin: 0; }
 .service .main-content i { font-size: 1.6rem !important; margin: 0 0 .5rem 0 !important; color: var(--accent) !important; }
+
+/* footer must never widen the page */
+body.cafe .footer,
+body.cafe .footer .container-fluid,
+body.cafe .footer .container { width: auto !important; max-width: 100% !important; }
+body.cafe .footer { overflow: hidden; padding-inline: 0; }
+body.cafe .footer .container { width: min(1160px, 100% - 2rem) !important; }
