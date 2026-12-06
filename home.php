@@ -293,9 +293,10 @@
             background-color: rgb(199, 148, 101) !important;
         }
     </style>
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 
-<body>
+<body class="cafe">
     <nav class="navbar navbar-expand-lg" style="margin-top:-40px;">
         <div class="container">
             <a class="navbar-brand text-uppercase fs-4" href="#">Coffee <span class="fs-4 display-5">Blend</span></a>
@@ -318,39 +319,24 @@
 
 
 
-    <div id="carouselExampleCaptions" class="carousel slide">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <section class="cafe-hero">
+        <div class="cafe-shell cafe-hero__grid">
+            <div>
+                <h1>Fresh from the campus cafeteria,<br>delivered to your room.</h1>
+                <p>Hot drinks, snacks and full meals made through the day. Add what you want to the cart and confirm the order in seconds.</p>
+                <div class="cafe-hero__cta">
+                    <a class="btn-cafe" href="#menu">Browse the menu</a>
+                    <a class="btn-cafe btn-cafe--ghost" href="./myorders/myorder.php">My orders</a>
+                </div>
+            </div>
+            <img src="./assets/images/cafe.jpg" alt="Inside the campus cafeteria">
         </div>
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img id="IMG" src="./assets/images/slider1.jpg" class="d-block w-100" alt="...">
+    </section>
 
-            </div>
-            <div class="carousel-item">
-                <img id="IMG" src="./assets/images/slider2.jpg" class="d-block w-100" alt="...">
-
-            </div>
-            <div class="carousel-item">
-                <img id="IMG" src="./assets/images/slider3.jpg" class="d-block w-100" alt="...">
-
-            </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
-    </div>
     <div class="last-order">
 
 
-        <div class="menu" style="margin-top:60px;">
+        <div class="menu" id="menu" style="margin-top:24px;">
             <div class="container">
                 <div class="menu-contain">
                     <div data-aos="fade-up">
@@ -359,7 +345,7 @@
                 </div>
 
                 <div class="container text-center">
-                    <div class="row mt-5">
+                    <div>
 
                         <?php
 
@@ -370,25 +356,36 @@
 
 
 
-                        $connection = new pdo("mysql:host=localhost;dbname=cafeteriaa", "root", "01158353178");
+                        $connection = new pdo("mysql:host=127.0.0.1;dbname=cafeteriaa", "root", "01158353178");
                         try {
                             $stm = $connection->query("select * from products");
                             $result = $stm->fetchAll(PDO::FETCH_ASSOC);
+                            $slugs = [
+                                'tea' => 'tea', 'coffee' => 'coffee', 'nescafe' => 'nescafe',
+                                'orange juice' => 'orange-juice', 'chips' => 'chips',
+                                'chocolate' => 'chocolate', 'croissant' => 'croissant',
+                                'cheese sandwich' => 'cheese-sandwich', 'pizza slice' => 'pizza-slice',
+                                'chicken meal' => 'chicken-meal',
+                            ];
+                            echo "<div class='cafe-grid'>";
                             foreach ($result as $category) {
-                                echo "<div class='col-4 mt-5' style='display: flex; justify-content: space-evenly !important; '>";
-                                echo "<div data-aos='zoom-in'>";
-                                echo "<div id='IMGmenu' class='card' style='width: 18rem;'>";
-                                echo "<img  src='./img/{$category['image']}' class='card-img-top  CardImg' style='width: 18rem !important; height: 14rem;' alt=''>";
-                                echo " <div class='card-body'>";
-                                echo "<h5 class='card-title' data-id='{$category['name']}'>{$category['name']}</h5>";
-                                echo "<p class='card-text' data-id='{$category['price']}'>Price: {$category['price']}</p>";
-                                echo "<a href='#' class='btncard AddToCart' data-id='{$category['id']}' data-name='{$category['name']}' data-price='{$category['price']}'> <i class='bi bi-plus-lg ' id='plus'> </i> Add to cart</a>";
-
-                                echo "</div>";
-                                echo "</div>";
-                                echo "</div>";
-                                echo "</div>";
+                                $key = strtolower(trim($category['name']));
+                                $slug = $slugs[$key] ?? 'coffee';
+                                if (!empty($category['image']) && file_exists(__DIR__ . '/img/' . $category['image'])) {
+                                    $img = './img/' . $category['image'];
+                                } else {
+                                    $img = './assets/products/' . $slug . '.svg';
+                                }
+                                echo "<article class='cafe-card'>";
+                                echo "  <div class='cafe-card__media'><img src='$img' alt='" . htmlspecialchars($category['name']) . "' loading='lazy'></div>";
+                                echo "  <div class='cafe-card__body'>";
+                                echo "    <h3 class='cafe-card__title' data-id='" . htmlspecialchars($category['name']) . "'>" . htmlspecialchars($category['name']) . "</h3>";
+                                echo "    <p class='cafe-card__price' data-id='" . $category['price'] . "'>" . number_format((float)$category['price'], 0) . " LE</p>";
+                                echo "    <a href='#' class='btncard AddToCart' data-id='{$category['id']}' data-name='" . htmlspecialchars($category['name']) . "' data-price='{$category['price']}'><i class='bi bi-plus-lg'></i> Add to cart</a>";
+                                echo "  </div>";
+                                echo "</article>";
                             }
+                            echo "</div>";
                         } catch (PDOException $e) {
                             echo "<div class='alert alert-danger' role='alert'> A simple danger alert—check it out!</div>";
                         }
@@ -404,8 +401,8 @@
                                     <section class="about-cap">
                                         <h2>
                                             About our Cafe</h2>
-                                        <p class="first-p">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros.</p>
-                                        <p class="second-p">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.</p>
+                                        <p class="first-p">The cafeteria serves freshly brewed coffee, cold drinks, sandwiches and hot meals every working day, from 8am to 6pm.</p>
+                                        <p class="second-p">Orders are prepared in the kitchen and delivered to your room or ready for pickup at the counter. Payment is settled at delivery, no card needed.</p>
                                         <button>more about us</button>
                                     </section>
                                 </section>
@@ -419,7 +416,7 @@
                             <section class="service" id="services">
                                 <section class="service-header ">
                                     <h2> our service </h2>
-                                    <p>We offer you all drinks and sweets made with special ingredients...</p>
+                                    <p>Everything is prepared on site, with fresh ingredients and a short menu that changes through the week.</p>
                                 </section>
                                 <section class="main-content">
                                     <section class="service">

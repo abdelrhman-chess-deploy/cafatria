@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4E342E"/><stop offset="1" stop-color="#8D6E63"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E1"/><stop offset="1" stop-color="#FFE0B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#g1)"/>
+  <circle cx="720" cy="120" r="180" fill="#ffffff" opacity=".06"/>
+  <circle cx="120" cy="520" r="220" fill="#ffffff" opacity=".05"/>
+  <g transform="translate(300 150)">
+    <rect x="0" y="60" width="300" height="300" rx="150" fill="url(#g2)" opacity=".12"/>
+    <ellipse cx="150" cy="330" rx="150" ry="22" fill="#000" opacity=".18"/>
+    <path d="M70 140h160l-18 130a40 40 0 0 1-40 34h-44a40 40 0 0 1-40-34z" fill="#FFF8E1"/>
+    <path d="M232 158h26a36 36 0 0 1 0 72h-30" fill="none" stroke="#FFF8E1" stroke-width="18"/>
+    <rect x="58" y="126" width="184" height="20" rx="10" fill="#FFE0B2"/>
+    <path d="M120 96c14-14-14-28 0-42M160 96c14-14-14-28 0-42M200 96c14-14-14-28 0-42" fill="none" stroke="#FFF8E1" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <text x="60" y="90" fill="#FFF8E1" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" opacity=".9">Cafeteria</text>
+  <text x="60" y="128" fill="#FFF8E1" font-family="Segoe UI, Arial, sans-serif" font-size="18" opacity=".7">fresh drinks, snacks and meals</text>
+</svg>

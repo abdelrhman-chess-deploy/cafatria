@@ -41,127 +41,78 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Cafeteria Style</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(to right, #4E342E, #8D6E63);
-            color: #fff;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0;
-        }
-
-        .login-container {
-            background: #FFF8E1;
-            width: 100%;
-            max-width: 400px;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            text-align: center;
-        }
-
-        .login-container h2 {
-            color: #5D4037;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        .form-group input {
-            padding: 12px;
-            margin: 10px 0;
-            width: 100%;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            font-size: 16px;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #6D4C41;
-        }
-
-        .btn-login {
-            background-color: #6D4C41;
-            color: white;
-            font-weight: bold;
-            border: none;
-            padding: 12px 20px;
-            font-size: 16px;
-            border-radius: 8px;
-            width: 100%;
-        }
-
-        .btn-login:hover {
-            background-color: #5D4037;
-        }
-
-        .login-footer {
-            margin-top: 20px;
-            font-size: 14px;
-            color: #4E342E;
-        }
-
-        .login-footer a {
-            color: #6D4C41;
-            text-decoration: none;
-        }
-
-        .login-footer a:hover {
-            text-decoration: underline;
-        }
-
-        .error-message {
-            color: red;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        body{
-        background: linear-gradient(to right, #4E342E, #8D6E63);
-    }
-    </style>
+    <title>Sign in - Cafeteria</title>
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 
-<body>
+<body class="cafe">
+    <main class="auth">
+        <section class="auth__aside">
+            <a class="cafe-brand" href="login.php">Cafeteria <span class="dot">&middot;</span> Campus ordering</a>
+            <h1>Order from the campus cafeteria in a few taps.</h1>
+            <p>Browse the daily menu, build an order for your room, and follow it from the kitchen to your desk.</p>
+            <img src="assets/hero.svg" alt="Illustration of a cup of coffee on a tray">
+        </section>
 
-    <div class="login-container">
-        <h2>Login to Cafeteria</h2>
+        <section class="auth__panel">
+            <div class="auth__card">
+                <h2>Welcome back</h2>
+                <p class="sub">Sign in to order, or to manage products and orders.</p>
 
-        <?php
-        if (isset($error_message)) {
-            echo "<div class='error-message'>$error_message</div>";
-        }
-        ?>
+                <?php
+                if (isset($error_message)) {
+                    echo "<div class='alert-error'>" . htmlspecialchars($error_message) . "</div>";
+                }
+                ?>
 
-        <form action="" method="POST">
-            <div class="form-group">
-                <input type="text" name="username" id="username" placeholder="Username" required>
+                <form action="" method="POST">
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" name="username" id="username" placeholder="e.g. student" autocomplete="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="password" placeholder="Your password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn-cafe">Sign in</button>
+                </form>
+
+                <div class="auth__meta">
+                    <a href="register.php">Create an account</a>
+                    <a href="./resetpassword.php">Forgot password?</a>
+                </div>
+
+                <div class="demo-box">
+                    <h3>Demo accounts</h3>
+                    <p>Seeded demo data, free to use. Tap an account to fill the form.</p>
+                    <button type="button" class="demo-chip" data-username="admin" data-password="admin123">
+                        <span><strong>Administrator</strong> &middot; <code>admin</code></span>
+                        <small>admin123</small>
+                    </button>
+                    <button type="button" class="demo-chip" data-username="student" data-password="student123">
+                        <span><strong>Student</strong> &middot; <code>student</code></span>
+                        <small>student123</small>
+                    </button>
+                </div>
             </div>
-            <div class="form-group">
-                <input type="password" name="password" id="password" placeholder="Password" required>
-            </div>
-            <button type="submit" class="btn-login">Login</button>
-        </form>
+        </section>
+    </main>
 
-        <div class="login-footer">
-            <p>Don't have an account? <a href="register.php">Register</a></p>
-            <p>Forgot Your Password? <a href="./resetpassword.php">Forget Password</a></p>
-            </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.demo-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                document.getElementById('username').value = chip.dataset.username;
+                document.getElementById('password').value = chip.dataset.password;
+                document.getElementById('password').focus();
+            });
+        });
+    </script>
 </body>
 
 </html>

@@ -291,9 +291,11 @@
             background-color: rgb(199, 148, 101) !important;
         }
     </style>
+    <link rel="stylesheet" href="assets/site.css">
+    <style>@media (max-width: 700px){ .table, table.table { display:block; overflow-x:auto; white-space:nowrap; } }</style>
 </head>
 
-<body>
+<body class="cafe">
     <nav class="navbar navbar-expand-lg" style="margin-top:-40px;">
         <div class="container">
             <a class="navbar-brand text-uppercase fs-4" href="#">Coffee <span class="fs-4 display-5">Blend</span></a>
