@@ -256,3 +256,60 @@ body.cafe {
   .table, table.table { display: block; overflow-x: auto; white-space: nowrap; }
   .container, .container-fluid { padding-inline: .9rem; }
 }
+
+/* ---------- legacy sections: make them fluid ---------- */
+body.cafe { overflow-x: hidden; }
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem;
+  width: min(1160px, 100% - 2rem);
+  margin: 2.4rem auto;
+  height: auto !important;
+  position: static !important;
+}
+.about .about-img { flex: 1 1 320px; margin: 0; }
+.about .about-img img { width: 100% !important; max-width: 520px; height: auto !important; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.about .about-content { flex: 1 1 320px; }
+.about h2 { color: var(--brand-dark); font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 .6rem; }
+.about p { color: var(--muted); line-height: 1.65; margin: 0 0 .7rem; }
+.about-cap button { background: var(--brand); color: #fff; border: 0; border-radius: 999px; padding: .65rem 1.15rem; font-weight: 600; cursor: pointer; }
+.about-cap button:hover { background: var(--brand-dark); }
+
+.service {
+  position: static !important;
+  width: min(1160px, 100% - 2rem) !important;
+  height: auto !important;
+  margin: 2.4rem auto !important;
+}
+.service .service-header {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  left: auto !important;
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+.service .service-header h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important; color: var(--brand-dark); }
+.service .service-header p { font-size: 1rem !important; color: var(--muted) !important; margin-top: .4rem !important; }
+.service .main-content {
+  position: static !important;
+  left: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  justify-content: stretch !important;
+}
+.service .main-content section.service {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.2rem 1.3rem;
+  margin: 0 !important;
+  width: auto !important;
+}
+.service .main-content h3 { font-size: 1.1rem !important; margin: 0 0 .4rem !important; color: var(--brand-dark) !important; }
+.service .main-content p { font-size: .95rem !important; line-height: 1.6 !important; color: var(--muted) !important; margin: 0; }
+.service .main-content i { font-size: 1.6rem !important; margin: 0 0 .5rem 0 !important; color: var(--accent) !important; }
