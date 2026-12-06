@@ -1,5 +1,5 @@
 <?php
-$host = 'localhost';
+$host = '127.0.0.1';
 $dbname = 'cafeteriaa';
 $username = 'root';
 $password = '01158353178';
